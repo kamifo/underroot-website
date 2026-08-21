@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Underroot — Updates</title>
+  <meta name="description" content="Underroot update log — what's new in each version, newest first. A Swavvy AB game." />
+  <link rel="icon" type="image/png" href="assets/images/underroot_favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#14100c; --panel:#1b1611; --ink:rgba(255,255,255,0.88);
+      --muted:rgba(255,255,255,0.52); --faint:rgba(255,255,255,0.32);
+      --red:#8c2828; --line:rgba(255,255,255,0.10); --clay:#a36936; --maxw:820px;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); color:var(--ink); font-family:'Georgia', serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+    a { color:inherit; }
+
+    section { padding: clamp(48px, 8vw, 96px) 24px; }
+    .wrap { max-width: var(--maxw); margin: 0 auto; }
+    .kicker { font-family:'Press Start 2P', monospace; font-size:10px; letter-spacing:0.22em; color:var(--clay); text-transform:uppercase; }
+    .kicker.center { text-align:center; }
+    .title { font-size: clamp(24px, 4vw, 40px); font-weight:normal; margin-top:14px; }
+
+    /* Header */
+    #up-header { text-align:center; border-bottom:1px solid var(--line); }
+    .up-home { display:inline-flex; align-items:center; gap:7px; margin-bottom:22px; color:var(--muted); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; text-decoration:none; transition:color 0.2s; }
+    .up-home:hover { color:#fff; }
+    .up-home svg { width:14px; height:14px; }
+    #up-header h1 { font-size: clamp(30px, 6vw, 56px); font-weight:normal; margin:14px 0 18px; }
+    #up-header .lede { max-width:620px; margin:0 auto; color:var(--muted); font-size: clamp(15px, 2vw, 18px); line-height:1.6; }
+
+    /* Release log */
+    #log { padding-top: clamp(40px, 6vw, 72px); }
+    .release { border-top:1px solid var(--line); padding: clamp(30px, 5vw, 52px) 0; }
+    .release:first-child { border-top:none; padding-top:0; }
+    .rel-head { display:flex; align-items:baseline; flex-wrap:wrap; gap:12px 16px; margin-bottom:8px; }
+    .ver { font-family:'Press Start 2P', monospace; font-size:13px; letter-spacing:0.06em; color:#fff;
+           background:rgba(140,40,40,0.85); border:1px solid rgba(255,255,255,0.28); border-radius:2px; padding:8px 12px; }
+    .rel-date { color:var(--faint); font-size:13px; letter-spacing:0.08em; text-transform:uppercase; }
+    .latest { font-family:'Press Start 2P', monospace; font-size:8px; letter-spacing:0.16em; color:var(--clay);
+              border:1px solid var(--clay); border-radius:2px; padding:5px 8px; text-transform:uppercase; }
+    .rel-name { font-size: clamp(22px, 3.4vw, 30px); font-weight:normal; margin:6px 0 4px; }
+    .rel-sub { color:var(--muted); font-size:15px; line-height:1.6; margin-bottom:24px; max-width:640px; }
+
+    .grp { margin-top:24px; }
+    .grp-label { font-family:'Press Start 2P', monospace; font-size:9px; letter-spacing:0.18em; color:var(--faint); text-transform:uppercase; margin-bottom:14px; }
+    .grp ul { list-style:none; display:flex; flex-direction:column; gap:14px; }
+    .grp li { position:relative; padding-left:26px; line-height:1.6; font-size:15.5px; color:var(--ink); }
+    .grp li::before { content:''; position:absolute; left:6px; top:11px; width:6px; height:6px; background:var(--clay); border-radius:50%; }
+    .grp li b { font-weight:normal; color:#fff; }
+    .grp.minor li { font-size:14.5px; color:var(--muted); }
+    .grp.minor li::before { background:var(--faint); top:10px; }
+    .grp.minor li b { color:var(--ink); }
+
+    /* Footer (mirrors index.html) */
+    footer { border-top:1px solid var(--line); padding:40px 24px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:18px; }
+    .foot-play { display:inline-flex; align-items:center; gap:8px; background:rgba(140,40,40,0.85); border:1px solid rgba(255,255,255,0.28); border-radius:2px; padding:11px 24px; color:#fff; font-size:13px; letter-spacing:0.12em; text-transform:uppercase; text-decoration:none; transition:background 0.2s; }
+    .foot-play:hover { background:rgba(160,46,46,0.95); }
+    .foot-links { display:flex; gap:18px; flex-wrap:wrap; justify-content:center; }
+    .foot-links a { color:var(--muted); font-size:13px; letter-spacing:0.06em; text-decoration:none; transition:color 0.2s; }
+    .foot-links a:hover { color:#fff; }
+    .foot-links a.here { color:#fff; }
+    .legal { color:var(--faint); font-size:12px; letter-spacing:0.04em; }
+  </style>
+</head>
+<body>
+
+  <section id="up-header">
+    <a class="up-home" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      Underroot home
+    </a>
+    <div class="kicker center">Updates</div>
+    <h1>Update Log</h1>
+    <p class="lede">What's changed beneath the surface, newest first. Underroot plays in your browser, so you're always on the latest version.</p>
+  </section>
+
+  <section id="log">
+    <div class="wrap">
+
+      <!-- v1.2 -->
+      <article class="release">
+        <div class="rel-head">
+          <span class="ver">v1.2</span>
+          <span class="latest">Latest</span>
+          <span class="rel-date">August 21, 2026</span>
+        </div>
+        <h2 class="rel-name">Callings &amp; the Black Hollow</h2>
+        <p class="rel-sub">Your digger gets a calling. A new push-your-luck side mode opens up beyond the dig.</p>
+
+        <div class="grp">
+          <div class="grp-label">New</div>
+          <ul>
+            <li><b>Champion classes &amp; the skill tree.</b> Six skills — Digging, Crafting, Foraging, Trading, Building, Population — now train through play, each climbing a seven-node mastery tree with a capstone perk at the top. Pick a calling for your champion: it brings its own strength, a trade-off handicap, and a head start in its craft. You can switch callings between lives.</li>
+            <li><b>Class landmarks.</b> Each calling unlocks a signature building — the Deepdrill (underground auto-miner), the Grand Anvil (masterwork forge), the Smokehouse (passive food), the Trading Post (passive gold), the Mead Hall (village support), and the Bulwark (auto-roots and braces your wall line).</li>
+            <li><b>The Black Hollow.</b> Wren's Expeditions — a push-your-luck delve for resonant ore, with a chronicle to chase and the Hollow Crucible to risk it all in. Now with a standalone story mode from the title screen.</li>
+          </ul>
+        </div>
+
+        <div class="grp minor">
+          <div class="grp-label">Changed &amp; fixed</div>
+          <ul>
+            <li>Class signature cosmetics, plus a dedicated class cosmetic slot with prestige variants.</li>
+            <li>Passing scouts now deal in gold and offer tools.</li>
+            <li>Astrolabe hunger now compounds — each ritual bites harder than the last.</li>
+            <li>Aurora arrivals are capped so late-game population settles instead of ballooning.</li>
+            <li>New "The Line" overlay charts your lineage of diggers.</li>
+            <li>Ledger polish — fits any screen, trade dropdowns ordered with held counts, cleaner columns.</li>
+            <li>Discovery-marker performance pass (level-of-detail + adaptive budget) and a pocket-density fix.</li>
+            <li>Fixes for Black Hollow routing, music and softlocks, and title-screen centering.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- v1.1 -->
+      <article class="release">
+        <div class="rel-head">
+          <span class="ver">v1.1</span>
+          <span class="rel-date">August 4, 2026</span>
+        </div>
+        <h2 class="rel-name">Weather &amp; Profiles</h2>
+        <p class="rel-sub">The sky turns against you — and, some nights, for you. And the machine is yours to share.</p>
+
+        <div class="grp">
+          <div class="grp-label">New</div>
+          <ul>
+            <li><b>Weather.</b> Rain refills your wells; droughts squeeze your supply and crack open dry pond-beds with caches inside; storms roll in and can cost you villagers and stock. And on rare nights, the aurora — a boon of richer yield, a calmer Maw, and new souls drawn to the light.</li>
+            <li><b>Player profiles.</b> Several players can share one machine, each with their own saves, unlocks, and settings — plus per-slot digger loadouts, slot deletion, and a profile-scoped reset.</li>
+            <li><b>Reworked HUD.</b> The talisman heads-up display is now the default for everyone, with a layout polish pass.</li>
+          </ul>
+        </div>
+
+        <div class="grp minor">
+          <div class="grp-label">Changed &amp; fixed</div>
+          <ul>
+            <li>The Ledger now refreshes live, with smoother input handling.</li>
+            <li>One-time teaching toasts; click a material on the rail to jump straight to it.</li>
+            <li>A fuller night sky — stars and treeline reach the horizon.</li>
+            <li>Fixes for offline pump simulation, config-load resilience, cosmetic geometry, and fresh-run seeding.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- v1.0 -->
+      <article class="release">
+        <div class="rel-head">
+          <span class="ver">v1.0</span>
+          <span class="rel-date">July 24, 2026</span>
+        </div>
+        <h2 class="rel-name">Launch</h2>
+        <p class="rel-sub">Underroot's first public release — free in the browser and on PC.</p>
+
+        <div class="grp">
+          <div class="grp-label">In the box</div>
+          <ul>
+            <li><b>Dig, defend, grow.</b> Tunnel the deep for materials, wall out the Maw at the edge of the world, and keep the village above fed and growing.</li>
+            <li><b>Lineage &amp; carry-on.</b> When your digger falls, an heir takes up the shovel and digs on.</li>
+            <li><b>The Astrolabe.</b> Ritual power with escalating, permanent consequences.</li>
+            <li><b>Challenges &amp; the Artificer's Harrow.</b> Opt-in run modifiers, plus a designer to build your own run.</li>
+            <li><b>Craft &amp; refine.</b> Processing machines, tools with durability, and variable mining yields.</li>
+            <li><b>The village.</b> Survival and supply, villager tasks and trade, the songbook, the apothecary, and the graveyard hill.</li>
+            <li><b>Always-on progress.</b> Guided tutorial, depth ruler, and offline / idle catch-up while you're away.</li>
+            <li><b>Community.</b> Shareable run cards, community stats, and a cloud leaderboard.</li>
+            <li><b>Extras.</b> Secret diggers, cosmetics, and redeemable codes.</li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <footer>
+    <a class="foot-play" href="https://play.underroot.se">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+      Play Free in Browser
+    </a>
+    <div class="foot-links">
+      <a href="index.html">Home</a>
+      <a href="story.html">Story</a>
+      <a href="music.html">Music</a>
+      <a href="stats.html">Stats</a>
+      <a href="updates.html" class="here">Updates</a>
+      <a href="eula.html">EULA</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+    <p class="legal">A Swavvy AB game · © 2026 Swavvy AB. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
