@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Community Stats — Underroot</title>
   <meta name="description" content="Every run shared from Underroot's death screen — longest lineages, deepest digs, and how villages meet their end. The Maw sees all." />
-  <link rel="icon" type="image/png" href="assets/images/underroot_favicon.png" />
+  <link rel="icon" type="image/png" href="assets/refresh/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" integrity="sha384-JUh163oCRItcbPme8pYnROHQMC6fNKTBWtRG3I3I0erJkzNgL7uxKlNwcrcFKeqF" crossorigin="anonymous" defer></script>
@@ -155,7 +155,7 @@
 
     /* ── Hero band ────────────────────────────────────────────────────────── */
     .hero { position: relative; min-height: 92vh; display: flex; flex-direction: column; justify-content: flex-end;
-      background: url('assets/images/The_Maw.png') center/cover no-repeat; overflow: hidden; }
+      background: url('assets/refresh/maw.webp') center/cover no-repeat; overflow: hidden; }
     .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(20,16,12,.5),rgba(20,16,12,.1) 40%,var(--bg) 100%); }
     .hero-inner { position:relative; z-index:2; max-width:var(--maxw); margin:0 auto; width:100%; padding:0 clamp(20px,5vw,40px) 46px; }
 
@@ -190,8 +190,8 @@
 
     /* ── Full-bleed quote dividers ────────────────────────────────────────── */
     .divider { height:46vh; margin:56px 0; background-attachment:fixed; background-position:center; background-size:cover; position:relative; display:flex; align-items:center; justify-content:center; }
-    .divider#divider-village { background-image:url('assets/images/The_Village.png'); }
-    .divider#divider-underground { background-image:url('assets/images/Underground.png'); }
+    .divider#divider-village { background-image:url('assets/refresh/aurora.webp'); }
+    .divider#divider-underground { background-image:url('assets/refresh/strata.webp'); }
     .divider::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,var(--bg),rgba(20,16,12,.3) 30% 70%,var(--bg)); }
     .divider .q { position:relative; z-index:2; font-family:'Press Start 2P',monospace; font-size:clamp(12px,2.2vw,17px); line-height:1.7; color:#fff; text-align:center; text-shadow:0 2px 16px #000; max-width:760px; padding:0 24px; }
 
@@ -207,6 +207,7 @@
     .fool.pc-trigger { transition:border-color 0.18s; }
     .fool.pc-trigger:hover, .fool.pc-trigger:focus-visible { border-color:rgba(163,105,54,0.6); outline:none; }
   </style>
+<link rel="stylesheet" href="assets/refresh/secondary.css">
 </head>
 <body>
 
@@ -236,7 +237,7 @@
     </div>
     <div class="hero-inner">
       <a class="back" href="index.html">← Back to Underroot</a>
-      <div class="kicker">The Community Archive</div>
+      <img class="brand-symbol" src="assets/refresh/title.webp" alt="Underroot" width="1080" height="344"><div class="kicker">The Community Archive</div>
       <h1>The Maw's Ledger</h1>
       <p class="lede">Every village that ever dug. Every soul it cost. The Maw keeps count.</p>
       <div class="kpis" id="hero"></div>
