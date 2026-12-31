@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Underroot - Music</title>
-  <link rel="icon" type="image/png" href="assets/images/underroot_favicon.png" />
+  <link rel="icon" type="image/png" href="assets/refresh/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
   <style>
@@ -22,9 +22,9 @@
       transition: opacity 1.2s ease;
     }
     .bg.active { opacity: 1; }
-    #bg-village    { background-image: url('assets/images/The_Village.png'); }
-    #bg-underground { background-image: url('assets/images/Underground.png'); }
-    #bg-maw        { background-image: url('assets/images/The_Maw.png'); }
+    #bg-village    { background-image: url('assets/refresh/aurora.webp'); }
+    #bg-underground { background-image: url('assets/refresh/strata.webp'); }
+    #bg-maw        { background-image: url('assets/refresh/maw.webp'); }
 
     /* Dark overlay so UI stays readable */
     #overlay {
@@ -173,7 +173,8 @@
     .corner-btn svg   { flex-shrink: 0; }
     #back-btn  { left: 28px; }
     #mute-btn  { right: 28px; }
-  </style>
+  .music-brand{position:absolute;z-index:4;top:clamp(55px,9vh,110px);left:50%;transform:translateX(-50%);width:min(360px,65vw);height:auto;filter:drop-shadow(0 3px 12px #000);pointer-events:none}@media(max-height:500px){.music-brand{width:min(180px,40vw);top:20px}}
+</style>
 </head>
 <body>
 
@@ -183,7 +184,7 @@
   <div id="bg-maw"         class="bg"></div>
   <div id="overlay"></div>
 
-  <canvas id="c"></canvas>
+  <canvas id="c"></canvas><img class="music-brand" src="assets/refresh/title.webp" alt="Underroot" width="1080" height="344">
 
   <!-- Player -->
   <div id="player">
