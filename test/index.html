@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<base href="/test/"><meta name="robots" content="noindex,nofollow"><title>Underroot RC70 | Co-op test</title>
+		<base href="/test/"><meta name="robots" content="noindex,nofollow"><title>Underroot RC75a | Co-op test</title>
 		<style>
 html, body, #canvas {
 	margin: 0;
@@ -89,7 +89,24 @@ body {
 	text-align: center;
 	z-index: 1;
 }
-		</style>
+		
+#status {
+    background: radial-gradient(ellipse at 50% 40%,#293930 0%,#121b19 38%,#080b0c 83%);
+    font: 16px Georgia,serif; color:#f0d7a4; gap:16px; overflow:auto;
+}
+#status #status-splash { position:static; width:min(73vw,660px); height:auto; max-height:40vh; margin:0; }
+#status-progress { position:static; width:min(68vw,460px); height:8px; border:0;
+    border-radius:5px; background:#423827; accent-color:#e1b664; overflow:hidden; }
+#status-progress::-webkit-progress-bar { background:#423827; }
+#status-progress::-webkit-progress-value { background:linear-gradient(to right,#97682f,#ffd88a); }
+#status-progress::-moz-progress-bar { background:#e1b664; }
+#journey { margin:0; letter-spacing:.06em; text-align:center; }
+#status-notice { background:#201810; border-color:#936e39; max-width:32rem;
+    color:#ffebc9; overflow:auto; overflow-wrap:anywhere; }
+#retry { background:#47321b; color:#ffe2a3; border:1px solid #d5a155; padding:.7rem 2rem;
+    font:inherit; border-radius:5px; cursor:pointer; }
+#retry:hover,#retry:focus-visible { background:#634621; }
+</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
@@ -105,18 +122,25 @@ body {
 
 		<div id="status">
 			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
-			<progress id="status-progress"></progress>
-			<div id="status-notice"></div>
+			<p id="journey">Preparing the village…</p><progress aria-label="Game download" id="status-progress"></progress>
+			<div id="status-notice" role="alert"></div><button hidden id="retry" onclick="location.reload()">Try again</button>
 		</div>
 
-		<script src="rc70.js"></script><script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":194394028,"index.wasm":37695054},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+function loadingFailed() {
+    document.getElementById('status').style.visibility='visible';
+    document.getElementById('journey').textContent='The game could not load. Check your connection.';
+    document.getElementById('retry').hidden=false;
+}
+</script><script src="rc75a.js" onerror="loadingFailed()"></script><script src="index.js" onerror="loadingFailed()"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":194398204,"index.wasm":37695054},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
-const engine = new Engine(GODOT_CONFIG);
+const engine = typeof Engine === 'function' ? new Engine(GODOT_CONFIG) : null;
 
 (function () {
-	const statusOverlay = document.getElementById('status');
+	if (!engine) return loadingFailed();
+    const statusOverlay = document.getElementById('status');
 	const statusProgress = document.getElementById('status-progress');
 	const statusNotice = document.getElementById('status-notice');
 
@@ -159,6 +183,8 @@ const engine = new Engine(GODOT_CONFIG);
 			setStatusNotice('An unknown error occurred.');
 		}
 		setStatusMode('notice');
+        document.getElementById('journey').textContent='Unable to start Underroot';
+        document.getElementById('retry').hidden=false;
 		initializing = false;
 	}
 
@@ -204,6 +230,10 @@ const engine = new Engine(GODOT_CONFIG);
 				if (current > 0 && total > 0) {
 					statusProgress.value = current;
 					statusProgress.max = total;
+                    const pct = Math.floor(current * 100 / total);
+                    const label = pct >= 100 ? 'Preparing the village…' : 'Loading Underroot  ·  ' + pct + '%';
+                    const journey = document.getElementById('journey');
+                    if (journey.textContent !== label) journey.textContent = label;
 				} else {
 					statusProgress.removeAttribute('value');
 					statusProgress.removeAttribute('max');
