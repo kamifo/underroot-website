@@ -60,3 +60,7 @@ async function load(){
 }
 $('board-controls').addEventListener('submit',e=>{e.preventDefault();reset();});
 $('board-more').addEventListener('click',load);$('board-retry').addEventListener('click',load);reset();
+
+$('reset-ranks').onclick=()=>{$('period').value='all';$('board-q').value='';reset();$('rank-note').textContent=''};
+$('share-ranks').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('rank-note').textContent='Displayed ranking link copied.'}catch{$('rank-note').textContent='Copy this page’s address from your browser.'}};
+$('board-controls').addEventListener('submit',()=>{$('rank-note').textContent=''});

@@ -12,13 +12,13 @@
   <script type="module" src="assets/flagship/ledger-board.js"></script>
 </head>
 <body class="ledger-page leaderboard-page">
-  <div data-header></div>
+  <div data-header><nav class="wrap actions"><a href="/index.html">Underroot</a><a href="/game.html">Game</a><a href="/guide.html">Guide</a><a href="/support.html">Support</a></nav></div>
   <main id="main">
     <section class="ledger-hero ledger-hero-compact">
       <div class="wrap ledger-hero-inner">
         <a href="stats.html" class="ledger-text-link">← The Maw’s Ledger</a>
         <h1>Community rankings</h1>
-        <p>Choose an achievement and explore the published records in that category.</p>
+        <p>Compare shared runs across game versions. Search by digger or choose a category. Positions reflect the selected filters.</p>
       </div>
     </section>
     <div class="wrap ledger-main">
@@ -45,10 +45,10 @@
             <input id="board-q" name="q" type="search" placeholder="Find an alias" maxlength="40" autocomplete="off">
           </label>
           <button type="submit" class="ledger-primary">Show records</button>
-        </form>
+        </form><div class="actions rank-tools"><button class="button" id="reset-ranks">Clear filters</button><button class="button" id="share-ranks">Copy ranking link</button><span role="status" id="rank-note"></span></div>
         <div class="ledger-heading"><div><p class="ledger-eyebrow">Ranking</p><h2 id="ranking-title">Longest lineage</h2><p id="board-description" class="ledger-note"></p></div></div>
         <p id="board-status" class="ledger-status" role="status" aria-live="polite">Loading records…</p>
-        <div class="ledger-table-wrap" tabindex="0" role="region" aria-label="Ranked records, scroll horizontally if needed">
+        <p class="ledger-hint">Swipe the table for more details.</p><div class="ledger-table-wrap" tabindex="0" role="region" aria-label="Ranked records, scroll horizontally if needed">
           <table class="ledger-table" id="board-table" hidden><thead id="board-head"></thead><tbody id="board-body"></tbody></table>
         </div>
         <button id="board-more" class="ledger-secondary ledger-more" type="button" hidden>Load more records</button>
