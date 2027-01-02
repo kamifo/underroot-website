@@ -1,4 +1,5 @@
 {
+  "buildCommand": "node trailer/build.mjs",
   "rewrites": [
     { "source": "/r/:id", "destination": "/api/card?id=:id" }
   ],
