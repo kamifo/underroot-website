@@ -12,13 +12,13 @@
   <script type="module" src="assets/flagship/ledger-overview.js"></script>
 </head>
 <body class="ledger-page">
-  <div data-header></div>
+  <div data-header><nav class="wrap actions"><a href="/index.html">Underroot</a><a href="/game.html">Game</a><a href="/guide.html">Guide</a><a href="/support.html">Support</a></nav></div>
   <main id="main">
     <section class="ledger-hero">
       <div class="wrap ledger-hero-inner">
         <p class="ledger-eyebrow">Community archive</p>
         <h1>The Maw’s Ledger</h1>
-        <p>Every life leaves a mark. See how other diggers endured, how their settlements grew, and what they left behind.</p>
+        <p>Explore runs shared by players across game versions. Open a digger’s name to see their story and share their record.</p>
         <div class="ledger-actions"><a class="ledger-primary" href="leaderboard.html">Explore rankings</a><a class="ledger-secondary" href="#methodology">How records work</a></div>
       </div>
     </section>
@@ -38,7 +38,7 @@
         </section>
         <section class="ledger-section" aria-labelledby="lineages-title">
           <div class="ledger-heading"><div><p class="ledger-eyebrow">Rankings</p><h2 id="lineages-title">Longest recorded lineages</h2></div><a class="ledger-text-link" href="leaderboard.html?board=lineage">Full lineage board →</a></div>
-          <div class="ledger-table-wrap" tabindex="0" role="region" aria-label="Longest lineages, scroll horizontally if needed">
+          <p class="ledger-hint">Swipe the table for more details.</p><div class="ledger-table-wrap" tabindex="0" role="region" aria-label="Longest lineages, scroll horizontally if needed">
             <table class="ledger-table"><thead><tr><th scope="col">Rank</th><th scope="col">Digger</th><th scope="col" class="number">Generations</th><th scope="col" class="number">Days</th><th scope="col" class="number">Depth</th><th scope="col">Fate</th></tr></thead><tbody id="ledger-lineages"></tbody></table>
           </div>
           <div class="ledger-board-links">
@@ -59,7 +59,7 @@
         <p>Records come from runs that players chose to share in the game. The archive counts a saved submission per run, not every player, every play session, or every village that has existed. Later shared updates can replace earlier records from the same run. Records may not represent the current live game state.</p>
         <p>Submissions failing the server’s plausibility checks are excluded, but the archive is still based on player-submitted records. Different game versions may not be directly comparable. The original archive does not yet distinguish solo and co-op statistics or individual calling contributions; those are not included in these rankings.</p>
         <p>Missing values are shown as unavailable. Rankings are server-ordered by the selected category; a shared run can appear in more than one board. See the <a href="privacy.html">privacy notice</a> for information about sharing and removal.</p>
-        <a class="ledger-primary" href="https://play.underroot.se/">Play Underroot free</a>
+        <a class="ledger-primary" href="https://play.underroot.se/">Play free on desktop</a>
       </section>
     </div>
   </main>

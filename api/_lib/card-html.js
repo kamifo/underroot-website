@@ -13,12 +13,10 @@ const shell = (title, desc, head, body) => `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>${escapeHtml(title)}</title>
 <meta name="description" content="${escapeHtml(desc)}"/>
-<link rel="icon" type="image/png" href="/assets/images/underroot_favicon.png"/>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="/assets/flagship/favicon.png"/>
 <link rel="stylesheet" href="/assets/card-page.css"/>
 ${head}
-</head><body>${body}</body></html>`;
+<link rel="stylesheet" href="/assets/flagship/record.css"/></head><body>${body}</body></html>`;
 
 const row = (k, v) => `<div class="pc-row"><span class="pc-k">${escapeHtml(k)}</span><span class="pc-v">${escapeHtml(v)}</span></div>`;
 
@@ -126,9 +124,9 @@ export function renderCardHtml(run, { origin, id }) {
   if (run.harrow) context.push(row('The Harrow', `“${run.harrow}”`));
 
   const body = `
-<header class="cp-head">
+<header class="cp-head"><a href="/" aria-label="Underroot home"><img width="130" src="/assets/flagship/logo.webp" alt="Underroot"></a>
   <a class="cp-back" href="/stats.html">← The Maw's Ledger</a>
-  <a class="cp-play" href="https://play.underroot.se">▶ Play Free</a>
+  <a class="cp-play" href="/index.html#play">Play on desktop</a>
 </header>
 <main class="cp-main">
   <div class="pc-card" role="img" aria-label="${escapeHtml(name)}'s run card">
@@ -151,13 +149,13 @@ export function renderCardHtml(run, { origin, id }) {
     <p class="cp-flavor">${escapeHtml(genPhrase ? genPhrase.replace(/ $/, '') + ' ' : 'A lone digger reached ')}${escapeHtml(metres(run.depth))} into the dark before ${escapeHtml(epitaph.toLowerCase())}.</p>
     ${challengeStrip(run)}
     <div class="pc-ledger cp-fulllist">${context.join('')}</div>
-    <a class="cp-cta" href="/stats.html">Explore the full Ledger →</a>
-    <div class="cp-share-label">Share this end</div>
+    <a class="cp-cta" href="/stats.html">Explore the full Ledger →</a> <a class="cp-cta" href="/leaderboard.html">Compare rankings →</a>
+    <div class="cp-share-label">Share this run</div>
     <div class="cp-share" id="share"></div>
     <div class="cp-discord-hint">Sharing on Discord? Just paste the link — it unfurls the card.</div>
   </section>
 </main>
-<footer class="cp-footer">A Swavvy AB game · © 2026 Swavvy AB. All rights reserved.</footer>
+<footer class="cp-footer">A Swavvy AB game · © 2027 Swavvy AB. All rights reserved.</footer>
 <script type="application/json" id="run-data">${dataJson}</script>
 <script type="module" src="/assets/card-page.js"></script>`;
 
@@ -176,3 +174,4 @@ export function renderNotFoundHtml(_origin) {
 </main>`;
   return shell('No record — The Maw\'s Ledger', 'The Maw has no record of this run.', '', body);
 }
+
