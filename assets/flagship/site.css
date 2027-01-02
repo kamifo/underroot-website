@@ -11,3 +11,8 @@
 @media(max-width:360px){.hero{padding-top:110px}.nav-right .button{font-size:.74rem;padding-inline:7px}.site-brand{width:76px}}
 
 #depth-result{display:block;color:var(--jade);min-height:48px}#layers .split>div{min-width:0}.ledger-hint{display:none}@media(max-width:760px){.ledger-hint{display:block;color:var(--gold);font-size:.84rem;margin-block:10px}.outfit{grid-template-columns:repeat(auto-fit,minmax(115px,1fr))}}
+/* Land on the requested chapter as the page loads. */
+html:has(:target){scroll-behavior:auto}
+@media(max-width:760px){
+  .section[id]>.split>figure:first-child{order:2}
+}
